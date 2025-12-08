@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miniguía de Comercio Exterior</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #f3ec78, #af4261);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-btn:hover, .lang-btn.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .guide-content {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section h2 {
+            color: #f3ec78;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h2 i {
+            font-size: 1.5rem;
+        }
+        
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .concept-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .concept-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .concept-card h3 {
+            color: #af4261;
+            margin-bottom: 10px;
+        }
+        
+        .steps-container {
+            counter-reset: step-counter;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            background: linear-gradient(45deg, #f3ec78, #af4261);
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-content h3 {
+            color: #f3ec78;
+            margin-bottom: 5px;
+        }
+        
+        .documents-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .document-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .document-item i {
+            color: #f3ec78;
+            font-size: 1.5rem;
+        }
+        
+        .tips-list {
+            list-style: none;
+        }
+        
+        .tips-list li {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .tips-list li i {
+            color: #4caf50;
+            margin-top: 3px;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .resource-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .resource-card i {
+            font-size: 3rem;
+            color: #f3ec78;
+            margin-bottom: 15px;
+        }
+        
+        .resource-card h3 {
+            color: #af4261;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .documents-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 data-translate="title">Miniguía de Comercio Exterior</h1>
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="es">ES</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="fr">FR</button>
+                <button class="lang-btn" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="zh">ZH</button>
+            </div>
+        </header>
+        
+        <main class="guide-content">
+            <!-- Introducción -->
+            <section class="section">
+                <h2><i class="fas fa-globe"></i> <span data-translate="introTitle">Introducción al Comercio Exterior</span></h2>
+                <p data-translate="introText">El comercio exterior es el intercambio de bienes y servicios entre países. Es una actividad fundamental para la economía global que permite a las empresas expandir sus mercados y acceder a recursos de todo el mundo.</p>
+            </section>
+            
+            <!-- Conceptos Básicos -->
+            <section class="section">
+                <h2><i class="fas fa-book"></i> <span data-translate="conceptsTitle">Conceptos Básicos</span></h2>
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <h3 data-translate="exportation">Exportación</h3>
+                        <p data-translate="exportationText">Venta de bienes y servicios de un país a otros países. Es la principal fuente de ingresos para muchas economías.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3 data-translate="importation">Importación</h3>
+                        <p data-translate="importationText">Compra de bienes y servicios de otros países. Permite acceder a productos no disponibles localmente.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3 data-translate="tradeBalance">Balanza Comercial</h3>
+                        <p data-translate="tradeBalanceText">Diferencia entre el valor de las exportaciones e importaciones de un país en un período determinado.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3 data-translate="tariffs">Aranceles</h3>
+                        <p data-translate="tariffsText">Impuestos que los países aplican a los productos importados. Protegen la industria local.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3 data-translate="incoterms">Incoterms</h3>
+                        <p data-translate="incotermsText">Términos comerciales internacionales que definen las responsabilidades entre comprador y vendedor.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h3 data-translate="currencyExchange">Tipo de Cambio</h3>
+                        <p data-translate="currencyExchangeText">Valor de una moneda en relación con otra. Afecta directamente los costos de importación/exportación.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Pasos para Iniciar -->
+            <section class="section">
+                <h2><i class="fas fa-list-ol"></i> <span data-translate="stepsTitle">Pasos para Iniciar en el Comercio Exterior</span></h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-content">
+                            <h3 data-translate="step1Title">Investigación de Mercado</h3>
+                            <p data-translate="step1Text">Analiza mercados potenciales, estudia la demanda, competencia y regulaciones del país objetivo.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-content">
+                            <h3 data-translate="step2Title">Plan de Negocio</h3>
+                            <p data-translate="step2Text">Elabora un plan detallado con objetivos, estrategias, presupuesto y proyecciones financieras.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-content">
+                            <h3 data-translate="step3Title">Registro y Permisos</h3>
+                            <p data-translate="step3Text">Registra tu empresa como exportadora/importadora y obtén los permisos necesarios.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-content">
+                            <h3 data-translate="step4Title">Búsqueda de Socios</h3>
+                            <p data-translate="step4Text">Encuentra proveedores o clientes confiables en el mercado internacional mediante ferias o plataformas online.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-content">
+                            <h3 data-translate="step5Title">Logística y Transporte</h3>
+                            <p data-translate="step5Text">Organiza el transporte internacional, seguros y almacenamiento de tus productos.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-content">
+                            <h3 data-translate="step6Title">Documentación y Pagos</h3>
+                            <p data-translate="step6Text">Prepara toda la documentación requerida y establece métodos de pago internacionales seguros.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Documentos Necesarios -->
+            <section class="section">
+                <h2><i class="fas fa-file-alt"></i> <span data-translate="documentsTitle">Documentos Esenciales</span></h2>
+                <div class="documents-list">
+                    <div class="document-item">
+                        <i class="fas fa-passport"></i>
+                        <div>
+                            <h3 data-translate="doc1">Factura Comercial</h3>
+                            <p data-translate="doc1Text">Documento que detalla la transacción comercial entre comprador y vendedor.</p>
+                        </div>
+                    </div>
+                    <div class="document-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <div>
+                            <h3 data-translate="doc2">Conocimiento de Embarque</h3>
+                            <p data-translate="doc2Text">Documento de transporte que acredita la recepción de la mercancía.</p>
+                        </div>
+                    </div>
+                    <div class="document-item">
+                        <i class="fas fa-certificate"></i>
+                        <div>
+                            <h3 data-translate="doc3">Certificado de Origen</h3>
+                            <p data-translate="doc3Text">Acredita el país donde fue producido el bien.</p>
+                        </div>
+                    </div>
+                    <div class="document-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <div>
+                            <h3 data-translate="doc4">Lista de Empaque</h3>
+                            <p data-translate="doc4Text">Detalla el contenido, peso y dimensiones de cada paquete.</p>
+                        </div>
+                    </div>
+                    <div class="document-item">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <div>
+                            <h3 data-translate="doc5">Declaración de Aduanas</h3>
+                            <p data-translate="doc5Text">Documento oficial para el despacho de mercancías en aduanas.</p>
+                        </div>
+                    </div>
+                    <div class="document-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h3 data-translate="doc6">Seguro de Transporte</h3>
+                            <p data-translate="doc6Text">Protege la mercancía contra pérdidas o daños durante el transporte.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Consejos Prácticos -->
+            <section class="section">
+                <h2><i class="fas fa-lightbulb"></i> <span data-translate="tipsTitle">Consejos para Principiantes</span></h2>
+                <ul class="tips-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong data-translate="tip1">Empieza pequeño</strong>
+                            <p data-translate="tip1Text">Comienza con mercados cercanos cultural y geográficamente antes de expandirte globalmente.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong data-translate="tip2">Conoce las regulaciones</strong>
+                            <p data-translate="tip2Text">Infórmate sobre las normas de importación/exportación de cada país.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong data-translate="tip3">Usa tecnología</strong>
+                            <p data-translate="tip3Text">Aprovecha plataformas digitales y herramientas de gestión para facilitar operaciones.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong data-translate="tip4">Busca asesoría</strong>
+                            <p data-translate="tip4Text">Consulta con expertos en comercio exterior y abogados especializados.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong data-translate="tip5">Gestiona el riesgo</strong>
+                            <p data-translate="tip5Text">Diversifica mercados y utiliza instrumentos de cobertura cambiaria.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong data-translate="tip6">Construye relaciones</strong>
+                            <p data-translate="tip6Text">Establece confianza con socios comerciales a largo plazo.</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            
+            <!-- Recursos Útiles -->
+            <section class="section">
+                <h2><i class="fas fa-tools"></i> <span data-translate="resourcesTitle">Recursos y Herramientas</span></h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <i class="fas fa-globe-americas"></i>
+                        <h3 data-translate="resource1">Organizaciones Internacionales</h3>
+                        <p data-translate="resource1Text">OMC, Cámara de Comercio Internacional, bancos de desarrollo regional.</p>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-university"></i>
+                        <h3 data-translate="resource2">Instituciones Gubernamentales</h3>
+                        <p data-translate="resource2Text">Ministerios de comercio, agencias de promoción de exportaciones.</p>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3 data-translate="resource3">Plataformas de Datos</h3>
+                        <p data-translate="resource3Text">Statista, Trading Economics, bases de datos de comercio internacional.</p>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-handshake"></i>
+                        <h3 data-translate="resource4">Redes de Contactos</h3>
+                        <p data-translate="resource4Text">Ferias comerciales, cámaras bilaterales, asociaciones sectoriales.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p data-translate="footer">© 2025 DBHK Miniguía de Comercio Exterior | Diseñada para principiantes en los negocios internacionales</p>
+        </footer>
+    </div>
+
+    <script>
+        // Traducciones
+        const translations = {
+            es: {
+                title: "Miniguía de Comercio Exterior",
+                introTitle: "Introducción al Comercio Exterior",
+                introText: "El comercio exterior es el intercambio de bienes y servicios entre países. Es una actividad fundamental para la economía global que permite a las empresas expandir sus mercados y acceder a recursos de todo el mundo.",
+                conceptsTitle: "Conceptos Básicos",
+                exportation: "Exportación",
+                exportationText: "Venta de bienes y servicios de un país a otros países. Es la principal fuente de ingresos para muchas economías.",
+                importation: "Importación",
+                importationText: "Compra de bienes y servicios de otros países. Permite acceder a productos no disponibles localmente.",
+                tradeBalance: "Balanza Comercial",
+                tradeBalanceText: "Diferencia entre el valor de las exportaciones e importaciones de un país en un período determinado.",
+                tariffs: "Aranceles",
+                tariffsText: "Impuestos que los países aplican a los productos importados. Protegen la industria local.",
+                incoterms: "Incoterms",
+                incotermsText: "Términos comerciales internacionales que definen las responsabilidades entre comprador y vendedor.",
+                currencyExchange: "Tipo de Cambio",
+                currencyExchangeText: "Valor de una moneda en relación con otra. Afecta directamente los costos de importación/exportación.",
+                stepsTitle: "Pasos para Iniciar en el Comercio Exterior",
+                step1Title: "Investigación de Mercado",
+                step1Text: "Analiza mercados potenciales, estudia la demanda, competencia y regulaciones del país objetivo.",
+                step2Title: "Plan de Negocio",
+                step2Text: "Elabora un plan detallado con objetivos, estrategias, presupuesto y proyecciones financieras.",
+                step3Title: "Registro y Permisos",
+                step3Text: "Registra tu empresa como exportadora/importadora y obtén los permisos necesarios.",
+                step4Title: "Búsqueda de Socios",
+                step4Text: "Encuentra proveedores o clientes confiables en el mercado internacional mediante ferias o plataformas online.",
+                step5Title: "Logística y Transporte",
+                step5Text: "Organiza el transporte internacional, seguros y almacenamiento de tus productos.",
+                step6Title: "Documentación y Pagos",
+                step6Text: "Prepara toda la documentación requerida y establece métodos de pago internacionales seguros.",
+                documentsTitle: "Documentos Esenciales",
+                doc1: "Factura Comercial",
+                doc1Text: "Documento que detalla la transacción comercial entre comprador y vendedor.",
+                doc2: "Conocimiento de Embarque",
+                doc2Text: "Documento de transporte que acredita la recepción de la mercancía.",
+                doc3: "Certificado de Origen",
+                doc3Text: "Acredita el país donde fue producido el bien.",
+                doc4: "Lista de Empaque",
+                doc4Text: "Detalla el contenido, peso y dimensiones de cada paquete.",
+                doc5: "Declaración de Aduanas",
+                doc5Text: "Documento oficial para el despacho de mercancías en aduanas.",
+                doc6: "Seguro de Transporte",
+                doc6Text: "Protege la mercancía contra pérdidas o daños durante el transporte.",
+                tipsTitle: "Consejos para Principiantes",
+                tip1: "Empieza pequeño",
+                tip1Text: "Comienza con mercados cercanos cultural y geográficamente antes de expandirte globalmente.",
+                tip2: "Conoce las regulaciones",
+                tip2Text: "Infórmate sobre las normas de importación/exportación de cada país.",
+                tip3: "Usa tecnología",
+                tip3Text: "Aprovecha plataformas digitales y herramientas de gestión para facilitar operaciones.",
+                tip4: "Busca asesoría",
+                tip4Text: "Consulta con expertos en comercio exterior y abogados especializados.",
+                tip5: "Gestiona el riesgo",
+                tip5Text: "Diversifica mercados y utiliza instrumentos de cobertura cambiaria.",
+                tip6: "Construye relaciones",
+                tip6Text: "Establece confianza con socios comerciales a largo plazo.",
+                resourcesTitle: "Recursos y Herramientas",
+                resource1: "Organizaciones Internacionales",
+                resource1Text: "OMC, Cámara de Comercio Internacional, bancos de desarrollo regional.",
+                resource2: "Instituciones Gubernamentales",
+                resource2Text: "Ministerios de comercio, agencias de promoción de exportaciones.",
+                resource3: "Plataformas de Datos",
+                resource3Text: "Statista, Trading Economics, bases de datos de comercio internacional.",
+                resource4: "Redes de Contactos",
+                resource4Text: "Ferias comerciales, cámaras bilaterales, asociaciones sectoriales.",
+                footer: "© 2025 DBHK Miniguía de Comercio Exterior | Diseñada para principiantes en los negocios internacionales"
+            },
+            en: {
+                title: "Foreign Trade Mini-Guide",
+                introTitle: "Introduction to Foreign Trade",
+                introText: "Foreign trade is the exchange of goods and services between countries. It's a fundamental activity for the global economy that allows companies to expand their markets and access resources worldwide.",
+                conceptsTitle: "Basic Concepts",
+                exportation: "Exportation",
+                exportationText: "Sale of goods and services from one country to others. It's the main source of income for many economies.",
+                importation: "Importation",
+                importationText: "Purchase of goods and services from other countries. Allows access to products not available locally.",
+                tradeBalance: "Trade Balance",
+                tradeBalanceText: "Difference between the value of a country's exports and imports in a given period.",
+                tariffs: "Tariffs",
+                tariffsText: "Taxes that countries apply to imported products. Protect local industry.",
+                incoterms: "Incoterms",
+                incotermsText: "International commercial terms that define responsibilities between buyer and seller.",
+                currencyExchange: "Exchange Rate",
+                currencyExchangeText: "Value of one currency in relation to another. Directly affects import/export costs.",
+                stepsTitle: "Steps to Start in Foreign Trade",
+                step1Title: "Market Research",
+                step1Text: "Analyze potential markets, study demand, competition and regulations of the target country.",
+                step2Title: "Business Plan",
+                step2Text: "Develop a detailed plan with objectives, strategies, budget and financial projections.",
+                step3Title: "Registration and Permits",
+                step3Text: "Register your company as an exporter/importer and obtain necessary permits.",
+                step4Title: "Partner Search",
+                step4Text: "Find reliable suppliers or customers in the international market through fairs or online platforms.",
+                step5Title: "Logistics and Transportation",
+                step5Text: "Organize international transportation, insurance and storage of your products.",
+                step6Title: "Documentation and Payments",
+                step6Text: "Prepare all required documentation and establish secure international payment methods.",
+                documentsTitle: "Essential Documents",
+                doc1: "Commercial Invoice",
+                doc1Text: "Document detailing the commercial transaction between buyer and seller.",
+                doc2: "Bill of Lading",
+                doc2Text: "Transport document certifying receipt of goods.",
+                doc3: "Certificate of Origin",
+                doc3Text: "Certifies the country where the good was produced.",
+                doc4: "Packing List",
+                doc4Text: "Details the content, weight and dimensions of each package.",
+                doc5: "Customs Declaration",
+                doc5Text: "Official document for customs clearance of goods.",
+                doc6: "Transport Insurance",
+                doc6Text: "Protects goods against loss or damage during transportation.",
+                tipsTitle: "Tips for Beginners",
+                tip1: "Start small",
+                tip1Text: "Begin with markets that are culturally and geographically close before expanding globally.",
+                tip2: "Know the regulations",
+                tip2Text: "Inform yourself about import/export regulations of each country.",
+                tip3: "Use technology",
+                tip3Text: "Take advantage of digital platforms and management tools to facilitate operations.",
+                tip4: "Seek advice",
+                tip4Text: "Consult with foreign trade experts and specialized lawyers.",
+                tip5: "Manage risk",
+                tip5Text: "Diversify markets and use currency hedging instruments.",
+                tip6: "Build relationships",
+                tip6Text: "Establish trust with long-term business partners.",
+                resourcesTitle: "Resources and Tools",
+                resource1: "International Organizations",
+                resource1Text: "WTO, International Chamber of Commerce, regional development banks.",
+                resource2: "Government Institutions",
+                resource2Text: "Ministries of commerce, export promotion agencies.",
+                resource3: "Data Platforms",
+                resource3Text: "Statista, Trading Economics, international trade databases.",
+                resource4: "Contact Networks",
+                resource4Text: "Trade fairs, bilateral chambers, sectoral associations.",
+                footer: "© 2025 DBHK Foreign Trade Mini-Guide | Designed for beginners in international business"
+            },
+            fr: {
+                title: "Mini-Guide du Commerce Extérieur",
+                introTitle: "Introduction au Commerce Extérieur",
+                introText: "Le commerce extérieur est l'échange de biens et services entre pays. C'est une activité fondamentale pour l'économie mondiale qui permet aux entreprises d'élargir leurs marchés et d'accéder à des ressources du monde entier.",
+                conceptsTitle: "Concepts de Base",
+                exportation: "Exportation",
+                exportationText: "Vente de biens et services d'un pays vers d'autres pays. C'est la principale source de revenus pour de nombreuses économies.",
+                importation: "Importation",
+                importationText: "Achat de biens et services d'autres pays. Permet d'accéder à des produits non disponibles localement.",
+                tradeBalance: "Balance Commerciale",
+                tradeBalanceText: "Différence entre la valeur des exportations et importations d'un pays sur une période donnée.",
+                tariffs: "Tarifs Douaniers",
+                tariffsText: "Impôts que les pays appliquent aux produits importés. Protègent l'industrie locale.",
+                incoterms: "Incoterms",
+                incotermsText: "Termes commerciaux internationaux qui définissent les responsabilités entre acheteur et vendeur.",
+                currencyExchange: "Taux de Change",
+                currencyExchangeText: "Valeur d'une monnaie par rapport à une autre. Affecte directement les coûts d'importation/exportation.",
+                stepsTitle: "Étapes pour Commencer le Commerce Extérieur",
+                step1Title: "Recherche de Marché",
+                step1Text: "Analysez les marchés potentiels, étudiez la demande, la concurrence et les réglementations du pays cible.",
+                step2Title: "Plan d'Affaires",
+                step2Text: "Élaborer un plan détaillé avec objectifs, stratégies, budget et projections financières.",
+                step3Title: "Enregistrement et Autorisations",
+                step3Text: "Enregistrez votre entreprise comme exportatrice/importatrice et obtenez les autorisations nécessaires.",
+                step4Title: "Recherche de Partenaires",
+                step4Text: "Trouvez des fournisseurs ou clients fiables sur le marché international via des foires ou plateformes en ligne.",
+                step5Title: "Logistique et Transport",
+                step5Text: "Organisez le transport international, assurances et stockage de vos produits.",
+                step6Title: "Documentation et Paiements",
+                step6Text: "Préparez toute la documentation requise et établissez des méthodes de paiement internationales sécurisées.",
+                documentsTitle: "Documents Essentiels",
+                doc1: "Facture Commerciale",
+                doc1Text: "Document détaillant la transaction commerciale entre acheteur et vendeur.",
+                doc2: "Connaissement",
+                doc2Text: "Document de transport certifiant la réception de la marchandise.",
+                doc3: "Certificat d'Origine",
+                doc3Text: "Atteste le pays où le bien a été produit.",
+                doc4: "Liste de Colisage",
+                doc4Text: "Détaille le contenu, poids et dimensions de chaque colis.",
+                doc5: "Déclaration en Douane",
+                doc5Text: "Document officiel pour le dédouanement des marchandises.",
+                doc6: "Assurance Transport",
+                doc6Text: "Protège la marchandise contre pertes ou dommages pendant le transport.",
+                tipsTitle: "Conseils pour Débutants",
+                tip1: "Commencez petit",
+                tip1Text: "Commencez avec des marchés culturellement et géographiquement proches avant de vous étendre globalement.",
+                tip2: "Connaissez les réglementations",
+                tip2Text: "Informez-vous sur les réglementations d'importation/exportation de chaque pays.",
+                tip3: "Utilisez la technologie",
+                tip3Text: "Profitez des plateformes numériques et outils de gestion pour faciliter les opérations.",
+                tip4: "Cherchez des conseils",
+                tip4Text: "Consultez des experts en commerce extérieur et avocats spécialisés.",
+                tip5: "Gérez le risque",
+                tip5Text: "Diversifiez les marchés et utilisez des instruments de couverture de change.",
+                tip6: "Construisez des relations",
+                tip6Text: "Établissez la confiance avec des partenaires commerciaux à long terme.",
+                resourcesTitle: "Ressources et Outils",
+                resource1: "Organisations Internationales",
+                resource1Text: "OMC, Chambre de Commerce Internationale, banques de développement régional.",
+                resource2: "Institutions Gouvernementales",
+                resource2Text: "Ministères du commerce, agences de promotion des exportations.",
+                resource3: "Plateformes de Données",
+                resource3Text: "Statista, Trading Economics, bases de données de commerce international.",
+                resource4: "Réseaux de Contacts",
+                resource4Text: "Salons commerciaux, chambres bilatérales, associations sectorielles.",
+                footer: "© 2025 DBHK Mini-Guide du Commerce Extérieur | Conçu pour débutants en affaires internationales"
+            },
+            ru: {
+                title: "Мини-руководство по Внешней Торговле",
+                introTitle: "Введение во Внешнюю Торговлю",
+                introText: "Внешняя торговля - это обмен товарами и услугами между странами. Это фундаментальная деятельность для мировой экономики, которая позволяет компаниям расширять свои рынки и получать доступ к ресурсам по всему миру.",
+                conceptsTitle: "Основные Понятия",
+                exportation: "Экспорт",
+                exportationText: "Продажа товаров и услуг из одной страны в другие. Это основной источник дохода для многих экономик.",
+                importation: "Импорт",
+                importationText: "Покупка товаров и услуг из других стран. Позволяет получить доступ к товарам, недоступным локально.",
+                tradeBalance: "Торговый Баланс",
+                tradeBalanceText: "Разница между стоимостью экспорта и импорта страны за определенный период.",
+                tariffs: "Пошлины",
+                tariffsText: "Налоги, которые страны применяют к импортируемым товарам. Защищают местную промышленность.",
+                incoterms: "Инкотермс",
+                incotermsText: "Международные торговые термины, определяющие ответственность между покупателем и продавцом.",
+                currencyExchange: "Обменный Курс",
+                currencyExchangeText: "Стоимость одной валюты по отношению к другой. Прямо влияет на затраты на импорт/экспорт.",
+                stepsTitle: "Шаги для Начала Внешней Торговли",
+                step1Title: "Исследование Рынка",
+                step1Text: "Проанализируйте потенциальные рынки, изучите спрос, конкуренцию и регулирования целевой страны.",
+                step2Title: "Бизнес-план",
+                step2Text: "Разработайте детальный план с целями, стратегиями, бюджетом и финансовыми прогнозами.",
+                step3Title: "Регистрация и Разрешения",
+                step3Text: "Зарегистрируйте вашу компанию как экспортера/импортера и получите необходимые разрешения.",
+                step4Title: "Поиск Партнеров",
+                step4Text: "Найдите надежных поставщиков или клиентов на международном рынке через ярмарки или онлайн-платформы.",
+                step5Title: "Логистика и Транспорт",
+                step5Text: "Организуйте международную транспортировку, страхование и хранение ваших продуктов.",
+                step6Title: "Документация и Платежи",
+                step6Text: "Подготовьте всю необходимую документацию и установите безопасные международные методы оплаты.",
+                documentsTitle: "Основные Документы",
+                doc1: "Коммерческий Счет",
+                doc1Text: "Документ, детализирующий коммерческую транзакцию между покупателем и продавцом.",
+                doc2: "Коносамент",
+                doc2Text: "Транспортный документ, подтверждающий получение товара.",
+                doc3: "Сертификат Происхождения",
+                doc3Text: "Удостоверяет страну, где был произведен товар.",
+                doc4: "Упаковочный Лист",
+                doc4Text: "Детализирует содержимое, вес и размеры каждой упаковки.",
+                doc5: "Таможенная Декларация",
+                doc5Text: "Официальный документ для таможенного оформления товаров.",
+                doc6: "Транспортное Страхование",
+                doc6Text: "Защищает товар от потерь или повреждений во время транспортировки.",
+                tipsTitle: "Советы для Начинающих",
+                tip1: "Начинайте с малого",
+                tip1Text: "Начните с рынков, близких культурно и географически, прежде чем расширяться глобально.",
+                tip2: "Знайте регулирования",
+                tip2Text: "Информируйтесь о нормах импорта/экспорта каждой страны.",
+                tip3: "Используйте технологии",
+                tip3Text: "Используйте цифровые платформы и инструменты управления для облегчения операций.",
+                tip4: "Ищите консультации",
+                tip4Text: "Проконсультируйтесь с экспертами по внешней торговле и специализированными юристами.",
+                tip5: "Управляйте рисками",
+                tip5Text: "Диверсифицируйте рынки и используйте инструменты хеджирования валюты.",
+                tip6: "Стройте отношения",
+                tip6Text: "Устанавливайте доверие с долгосрочными деловыми партнерами.",
+                resourcesTitle: "Ресурсы и Инструменты",
+                resource1: "Международные Организации",
+                resource1Text: "ВТО, Международная Торговая Палата, региональные банки развития.",
+                resource2: "Государственные Учреждения",
+                resource2Text: "Министерства торговли, агентства по продвижению экспорта.",
+                resource3: "Платформы Данных",
+                resource3Text: "Statista, Trading Economics, базы данных международной торговли.",
+                resource4: "Сети Контактов",
+                resource4Text: "Торговые ярмарки, двусторонние палаты, отраслевые ассоциации.",
+                footer: "© 2025 DBHK Мини-руководство по Внешней Торговле | Разработано для начинающих в международном бизнесе"
+            },
+            zh: {
+                title: "外贸迷你指南",
+                introTitle: "外贸简介",
+                introText: "外贸是国家之间的商品和服务交换。这是全球经济的基本活动，使企业能够扩大市场并获得全球资源。",
+                conceptsTitle: "基本概念",
+                exportation: "出口",
+                exportationText: "从一个国家向其他国家销售商品和服务。这是许多经济体的主要收入来源。",
+                importation: "进口",
+                importationText: "从其他国家购买商品和服务。允许获得当地无法获得的产品。",
+                tradeBalance: "贸易平衡",
+                tradeBalanceText: "特定时期内一个国家出口和进口价值之间的差额。",
+                tariffs: "关税",
+                tariffsText: "国家对进口产品征收的税。保护当地产业。",
+                incoterms: "国际贸易术语",
+                incotermsText: "定义买卖双方责任的国际商业条款。",
+                currencyExchange: "汇率",
+                currencyExchangeText: "一种货币相对于另一种货币的价值。直接影响进出口成本。",
+                stepsTitle: "开始外贸的步骤",
+                step1Title: "市场研究",
+                step1Text: "分析潜在市场，研究目标国家的需求、竞争和法规。",
+                step2Title: "商业计划",
+                step2Text: "制定包含目标、战略、预算和财务预测的详细计划。",
+                step3Title: "注册和许可",
+                step3Text: "将您的公司注册为出口商/进口商并获得必要的许可。",
+                step4Title: "寻找合作伙伴",
+                step4Text: "通过展会或在线平台在国际市场上寻找可靠的供应商或客户。",
+                step5Title: "物流和运输",
+                step5Text: "组织国际运输、保险和产品存储。",
+                step6Title: "文件和支付",
+                step6Text: "准备所有必需的文件并建立安全的国际支付方式。",
+                documentsTitle: "基本文件",
+                doc1: "商业发票",
+                doc1Text: "详细说明买卖双方商业交易的文件。",
+                doc2: "提单",
+                doc2Text: "证明收到货物的运输文件。",
+                doc3: "原产地证书",
+                doc3Text: "证明商品生产的国家。",
+                doc4: "装箱单",
+                doc4Text: "详细说明每个包装的内容、重量和尺寸。",
+                doc5: "报关单",
+                doc5Text: "货物清关的官方文件。",
+                doc6: "运输保险",
+                doc6Text: "保护货物在运输过程中免受损失或损坏。",
+                tipsTitle: "初学者技巧",
+                tip1: "从小开始",
+                tip1Text: "从文化和地理上接近的市场开始，然后再全球扩张。",
+                tip2: "了解法规",
+                tip2Text: "了解每个国家的进出口法规。",
+                tip3: "使用技术",
+                tip3Text: "利用数字平台和管理工具来简化操作。",
+                tip4: "寻求建议",
+                tip4Text: "咨询外贸专家和专业律师。",
+                tip5: "管理风险",
+                tip5Text: "多元化市场并使用货币对冲工具。",
+                tip6: "建立关系",
+                tip6Text: "与长期商业伙伴建立信任。",
+                resourcesTitle: "资源和工具",
+                resource1: "国际组织",
+                resource1Text: "世贸组织、国际商会、区域开发银行。",
+                resource2: "政府机构",
+                resource2Text: "商务部、出口促进机构。",
+                resource3: "数据平台",
+                resource3Text: "Statista、Trading Economics、国际贸易数据库。",
+                resource4: "人脉网络",
+                resource4Text: "贸易博览会、双边商会、行业协会。",
+                footer: "© 2025 DBHK 外贸迷你指南 | 为国际商务初学者设计"
+            }
+        };
+
+        // Variables globales
+        let currentLang = 'es';
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeLanguageSelector();
+        });
+
+        // Selector de idioma
+        function initializeLanguageSelector() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    langButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentLang = btn.dataset.lang;
+                    updateLanguage();
+                });
+            });
+        }
+
+        // Actualizar idioma
+        function updateLanguage() {
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[currentLang][key]) {
+                    element.textContent = translations[currentLang][key];
+                }
+            });
+        }
+    </script>
+</body>
+</html>

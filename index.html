@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDHK Investment Bank - Banco de Inversión Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0a2e5c;
+            --secondary-color: #1e88e5;
+            --accent-color: #ff6b00;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --gold-color: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- LANGUAGE DISPLAY LOGIC --- */
+        .content-en, .content-ru {
+            display: none;
+        }
+        .content-es {
+            display: block;
+        }
+
+        body.lang-en .content-es { display: none; }
+        body.lang-en .content-en { display: block; }
+        body.lang-en .content-ru { display: none; }
+        body.lang-ru .content-es { display: none; }
+        body.lang-ru .content-en { display: none; }
+        body.lang-ru .content-ru { display: block; }
+        /* --- END LANGUAGE LOGIC --- */
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a3a6c 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+            margin-right: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.1);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-text span {
+            color: var(--gold-color);
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .language-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .language-btn:hover, .language-btn.active {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 0.5rem 0;
+            margin-top: 100px;
+            position: sticky;
+            top: 100px;
+            z-index: 999;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin: 0 8px;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+            background-color: rgba(255, 107, 0, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 46, 92, 0.9), rgba(26, 58, 108, 0.85)), 
+                        url('images/APPDBHKBANK.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 160px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 0, 0.2) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--accent-color), #ff8c00);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 0, 0.4);
+            color: white;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--gold-color));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            height: 100%;
+            overflow: hidden;
+            background: white;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--primary-color), #1a3a6c);
+            color: white;
+            padding: 20px;
+            border: none;
+        }
+
+        .card-header-custom h4 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-list li:before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--accent-color);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e8f0fe 100%);
+            position: relative;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: url('images/GLOBODBHK.png') no-repeat center;
+            background-size: contain;
+            opacity: 0.1;
+        }
+
+        .pillar-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            height: 100%;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-color), var(--gold-color));
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .pillar-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color), var(--gold-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a3a6c 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.1) 0%, transparent 70%);
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .contact-section .section-title:after {
+            background: linear-gradient(90deg, var(--accent-color), var(--gold-color));
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 0, 0.25);
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .form-control option {
+            background: var(--primary-color);
+        }
+
+        /* Basketball Jersey Image */
+        .jersey-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .jersey-image {
+            max-width: 300px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: all 0.5s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .jersey-image:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .jersey-caption {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1f3a;
+            color: white;
+            padding: 50px 0 25px;
+            position: relative;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.8rem;
+            margin-right: 20px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Image Styles */
+        .img-custom {
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            width: 100%;
+            height: auto;
+        }
+
+        .img-custom:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ATM Section */
+        .atm-showcase {
+            display: flex;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .atm-image {
+            flex: 1;
+            min-width: 300px;
+            max-width: 45%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+        }
+
+        .atm-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .atm-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Office Image */
+        .office-showcase {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .office-image {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+        }
+
+        .office-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Resources Section */
+        .resources-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 0;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .resource-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .resource-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .resource-description {
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        .resource-link {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color), #ff8c00);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .resource-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 0, 0.4);
+            color: white;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #e8f0fe 100%);
+            padding: 80px 0;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            background-color: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+            min-height: 400px;
+        }
+
+        .video-caption {
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--secondary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: perspective(1000px) rotateY(-10deg) translateY(0px); }
+            50% { transform: perspective(1000px) rotateY(-10deg) translateY(-15px); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .atm-image {
+                max-width: 100%;
+            }
+
+            .logo-text {
+                font-size: 1.2rem;
+            }
+
+            .jersey-image {
+                max-width: 200px;
+            }
+
+            nav {
+                margin-top: 120px;
+                top: 120px;
+            }
+
+            .hero {
+                padding: 180px 0;
+            }
+            
+            .video-container video {
+                min-height: 250px;
+            }
+        }
+
+        /* Globe Animation */
+        .globe-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        .globe-image {
+            max-width: 80%;
+            max-height: 100%;
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4">
+                    <div class="logo-container">
+                        <img src="images/LOGODBHKBANK.png" alt="BDHK Logo" class="logo-img">
+                        <a href="#" class="logo-text">BDHK <span>Investment Bank</span></a>
+                    </div>
+                </div>
+                <div class="col-md-8 text-end">
+                    <div class="language-selector">
+                        <button class="language-btn active" data-lang="es">Español</button>
+                        <button class="language-btn" data-lang="en">English</button>
+                        <button class="language-btn" data-lang="ru">Русский</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav justify-content-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">Acerca de nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#corporate">Corporaciones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#institutions">Instituciones</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#private">Clientes Privados</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#resources">Recursos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#video">Video</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#security">Seguridad</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contacto</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Spanish Content -->
+                <div class="content-es">
+                    <h1>Banco de Inversión BDHK: Empoderando el capital global, conectado digitalmente</h1>
+                    <p>Como brazo estratégico de banca digital que apoya al Fondo de Inversión BDHK en Hong Kong, brindamos a corporaciones, instituciones estatales y clientes privados exigentes un acceso seguro, inteligente y sin inconvenientes a oportunidades de inversión globales y soluciones bancarias y financieras personalizadas.</p>
+                    <a href="#contact" class="btn-primary-custom">Descubra su ventaja digital. Explore nuestras soluciones.</a>
+                </div>
+                
+                <!-- English Content -->
+                <div class="content-en">
+                    <h1>BDHK Investment Bank: Empowering Global Capital, Digitally Connected</h1>
+                    <p>As the strategic digital banking arm supporting the BDHK Investment Fund in Hong Kong, we provide corporations, state institutions and demanding private clients with secure, intelligent and hassle-free access to global investment opportunities and customized banking and financial solutions.</p>
+                    <a href="#contact" class="btn-primary-custom">Discover your digital advantage. Explore our solutions.</a>
+                </div>
+                
+                <!-- Russian Content -->
+                <div class="content-ru">
+                    <h1>Инвестиционный банк BDHK: Расширение возможностей глобального капитала, цифровое подключение</h1>
+                    <p>Как стратегическое подразделение цифрового банкинга, поддерживающее Инвестиционный фонд BDHK в Гонконге, мы предоставляем корпорациям, государственным учреждениям и требовательным частным клиентам безопасный, интеллектуальный и беспрепятственный доступ к глобальным инвестиционным возможностям и индивидуальным банковским и финансовым решениям.</p>
+                    <a href="#contact" class="btn-primary-custom">Откройте для себя свое цифровое преимущество. Изучите наши решения.</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <!-- Spanish Content -->
+            <div class="content-es">
+                <h2 class="section-title fade-in">Nuestra visión, su victoria: la historia del banco de inversión BDHK</h2>
+                <p class="section-subtitle fade-in">Creado para servir estratégicamente al Fondo de Inversión BDHK, BDHK Investment Bank se basa en un legado de excelencia financiera y un compromiso con la innovación digital, proporcionando una plataforma segura y centrada en el cliente para una clientela global.</p>
+                
+                <div class="globe-container">
+                    <img src="images/GLOBODBHK.png" alt="BDHK Global Network" class="globe-image">
+                </div>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <p>«BDHK Investment Bank se fundó con un mandato claro: ser el principal socio de banca digital para corporaciones ambiciosas, instituciones estatales con visión de futuro y clientes privados exigentes a nivel mundial. Nuestro origen está estrechamente vinculado al Fondo de Inversión BDHK en Hong Kong, lo que nos permite aprovechar un profundo conocimiento del mercado y una profunda comprensión de la dinámica de inversión. Combinamos una rigurosa perspicacia financiera con una infraestructura digital de vanguardia para garantizar que sus activos se gestionen con la máxima seguridad y eficiencia. En BDHK, no solo facilitamos las transacciones; cultivamos alianzas duraderas, lo que le permite alcanzar sus aspiraciones financieras más ambiciosas».</p>
+                    </div>
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <div class="office-showcase">
+                            <img src="images/OFIBANKDBHK.png" alt="Oficinas BDHK" class="office-image">
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="mb-4 fade-in">Nuestros pilares fundamentales:</h3>
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h4>Asociación estratégica</h4>
+                            <p>Construir relaciones a largo plazo basadas en la confianza, la transparencia y el éxito mutuo.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h4>Innovación digital</h4>
+                            <p>Evolucionamos continuamente nuestra plataforma con tecnología de vanguardia para lograr una experiencia de usuario y una eficiencia superiores.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>Seguridad inquebrantable</h4>
+                            <p>Empleamos protocolos de ciberseguridad avanzados de múltiples capas para proteger sus activos y datos en todo momento.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h4>Alcance global, experiencia local</h4>
+                            <p>Aprovechamos nuestro centro de Hong Kong para ofrecer un acceso fluido a los mercados internacionales, respaldado por conocimientos localizados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- English Content -->
+            <div class="content-en">
+                <h2 class="section-title fade-in">Our Vision, Your Victory: The Story of BDHK Investment Bank</h2>
+                <p class="section-subtitle fade-in">Created to strategically serve the BDHK Investment Fund, BDHK Investment Bank is built on a legacy of financial excellence and a commitment to digital innovation, providing a secure and customer-centric platform for a global clientele.</p>
+                
+                <div class="globe-container">
+                    <img src="images/GLOBODBHK.png" alt="BDHK Global Network" class="globe-image">
+                </div>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <p>"BDHK Investment Bank was founded with a clear mandate: to be the premier digital banking partner for ambitious corporations, forward-thinking state institutions and demanding private clients worldwide. Our origins are closely linked to the BDHK Investment Fund in Hong Kong, allowing us to leverage deep market knowledge and a profound understanding of investment dynamics. We combine rigorous financial insight with cutting-edge digital infrastructure to ensure your assets are managed with maximum security and efficiency. At BDHK, we don't just facilitate transactions; we cultivate lasting partnerships, enabling you to achieve your most ambitious financial aspirations."</p>
+                    </div>
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <div class="office-showcase">
+                            <img src="images/OFIBANKDBHK.png" alt="BDHK Offices" class="office-image">
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="mb-4 fade-in">Our Fundamental Pillars:</h3>
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h4>Strategic Partnership</h4>
+                            <p>Building long-term relationships based on trust, transparency and mutual success.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h4>Digital Innovation</h4>
+                            <p>We continuously evolve our platform with cutting-edge technology for superior user experience and efficiency.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>Unbreakable Security</h4>
+                            <p>We employ advanced multi-layer cybersecurity protocols to protect your assets and data at all times.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h4>Global Reach, Local Expertise</h4>
+                            <p>We leverage our Hong Kong hub to offer seamless access to international markets, backed by localized knowledge.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Russian Content -->
+            <div class="content-ru">
+                <h2 class="section-title fade-in">Наше видение, ваша победа: история инвестиционного банка BDHK</h2>
+                <p class="section-subtitle fade-in">Созданный для стратегического обслуживания Инвестиционного фонда BDHK, Инвестиционный банк BDHK основан на наследии финансового превосходства и приверженности цифровым инновациям, обеспечивая безопасную и ориентированную на клиента платформу для глобальной клиентуры.</p>
+                
+                <div class="globe-container">
+                    <img src="images/GLOBODBHK.png" alt="BDHK Global Network" class="globe-image">
+                </div>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <p>«Инвестиционный банк BDHK был основан с четким мандатом: стать ведущим партнером по цифровому банкингу для амбициозных корпораций, дальновидных государственных учреждений и требовательных частных клиентов по всему миру. Наши истоки тесно связаны с Инвестиционным фондом BDHK в Гонконге, что позволяет нам использовать глубокие знания о рынке и глубокое понимание динамики инвестиций. Мы сочетаем строгую финансовую проницательность с передовой цифровой инфраструктурой, чтобы обеспечить управление вашими активами с максимальной безопасностью и эффективностью. В BDHK мы не просто облегчаем транзакции; мы культивируем долгосрочные партнерства, позволяя вам достичь самых амбициозных финансовых устремлений».</p>
+                    </div>
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <div class="office-showcase">
+                            <img src="images/OFIBANKDBHK.png" alt="Офисы BDHK" class="office-image">
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="mb-4 fade-in">Наши основные столпы:</h3>
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h4>Стратегическое партнерство</h4>
+                            <p>Построение долгосрочных отношений на основе доверия, прозрачности и взаимного успеха.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h4>Цифровые инновации</h4>
+                            <p>Мы постоянно развиваем нашу платформу с использованием передовых технологий для превосходного пользовательского опыта и эффективности.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>Непоколебимая безопасность</h4>
+                            <p>Мы применяем многоуровневые протоколы кибербезопасности для защиты ваших активов и данных в любое время.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                        <div class="pillar-card text-center">
+                            <div class="pillar-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h4>Глобальный охват, местная экспертиза</h4>
+                            <p>Мы используем наш центр в Гонконге для обеспечения бесшовного доступа к международным рынкам, поддерживаемый локальными знаниями.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources-section">
+        <div class="container">
+            <!-- Spanish Content -->
+            <div class="content-es">
+                <h2 class="section-title fade-in">Recursos y Herramientas Financieras</h2>
+                <p class="section-subtitle fade-in">Acceda a nuestras guías especializadas y herramientas para optimizar sus operaciones financieras</p>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4 fade-in">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3 class="resource-title">Comercio Exterior</h3>
+                            <p class="resource-description">Guía completa para operaciones de comercio exterior.</p>
+                            <a href="GUIAEX.html" class="resource-link">Acceder a la Guía</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 fade-in">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3 class="resource-title">Transferencias SWIFT</h3>
+                            <p class="resource-description">Conozca las transferencias internacionales seguras a través de la red SWIFT.</p>
+                            <a href="SWIFT.html" class="resource-link">Ver Transferencias</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 fade-in">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="resource-title">Plataforma de Trading</h3>
+                            <p class="resource-description">Acceda a nuestra avanzada plataforma de trading para mercados globales.</p>
+                            <a href="TRADING.html" class="resource-link">Iniciar Trading</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- English Content -->
+            <div class="content-en">
+                <h2 class="section-title fade-in">Financial Resources and Tools</h2>
+                <p class="section-subtitle fade-in">Access our specialized guides and tools to optimize your financial operations</p>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4 fade-in">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3 class="resource-title">FOREIGN TRADE Guide</h3>
+                            <p class="resource-description">Complete guide for foreign trade.</p>
+                            <a href="GUIAEX.html" class="resource-link">Access Guide</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 fade-in">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3 class="resource-title">SWIFT Transfers</h3>
+                            <p class="resource-description">Learn about secure international transfers through SWIFT network.</p>
+                            <a href="SWIFT.html" class="resource-link">View Transfers</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 fade-in">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="resource-title">Trading Platform</h3>
+                            <p class="resource-description">Access our advanced trading platform for global markets.</p>
+                            <a href="TRADING.html" class="resource-link">Start Trading</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Russian Content -->
+            <div class="content-ru">
+                <h2 class="section-title fade-in">Финансовые ресурсы и инструменты</h2>
+                <p class="section-subtitle fade-in">Получите доступ к нашим специализированным руководствам и инструментам для оптимизации финансовых операций</p>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4 fade-in">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3 class="resource-title">ВНЕШНЯЯ ТОРГОВЛЯ</h3>
+                            <p class="resource-description">РУКОВОДСТВО ПО ВНЕШНЕЙ ТОРГОВЛЕ.</p>
+                            <a href="GUIAEX.html" class="resource-link">Доступ к гиду</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 fade-in">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3 class="resource-title">SWIFT переводы</h3>
+                            <p class="resource-description">Узнайте о безопасных международных переводах через сеть SWIFT.</p>
+                            <a href="SWIFT.html" class="resource-link">Просмотр переводов</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 fade-in">
+                        <div class="resource-card">
+                            <div class="resource-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="resource-title">Торговая платформа</h3>
+                            <p class="resource-description">Получите доступ к нашей продвинутой торговой платформе для глобальных рынков.</p>
+                            <a href="TRADING.html" class="resource-link">Начать торговлю</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video" class="video-section">
+        <div class="container">
+            <!-- Spanish Content -->
+            <div class="content-es">
+                <h2 class="section-title fade-in">Video Institucional</h2>
+                <p class="section-subtitle fade-in">Conozca más sobre nuestra filosofía y servicios en este video presentacional</p>
+            </div>
+            
+            <!-- English Content -->
+            <div class="content-en">
+                <h2 class="section-title fade-in">Institutional Video</h2>
+                <p class="section-subtitle fade-in">Learn more about our philosophy and services in this presentation video</p>
+            </div>
+            
+            <!-- Russian Content -->
+            <div class="content-ru">
+                <h2 class="section-title fade-in">Институциональное видео</h2>
+                <p class="section-subtitle fade-in">Узнайте больше о нашей философии и услугах в этом презентационном видео</p>
+            </div>
+            
+            <!-- Video Container - Same for all languages -->
+            <div class="video-container fade-in">
+                <video id="presentationVideo" controls autoplay muted loop>
+                    <source src="video/presentacion.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de videos.
+                </video>
+            </div>
+            
+            <!-- Video Caption - Different for each language -->
+            <div class="content-es">
+                <p class="video-caption">BDHK Investment Bank - Innovación y Excelencia Financiera</p>
+            </div>
+            
+            <div class="content-en">
+                <p class="video-caption">BDHK Investment Bank - Innovation and Financial Excellence</p>
+            </div>
+            
+            <div class="content-ru">
+                <p class="video-caption">Инвестиционный банк BDHK - Инновации и финансовое превосходство</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security and Technology Section -->
+    <section id="security" class="about-section">
+        <div class="container">
+            <!-- Spanish Content -->
+            <div class="content-es">
+                <h2 class="section-title fade-in">Su fortaleza digital: seguridad sin concesiones y tecnología de vanguardia</h2>
+                <p class="section-subtitle fade-in">BDHK Investment Bank está diseñado con tecnología de última generación y protocolos de seguridad de múltiples capas para garantizar la absoluta integridad, confidencialidad y resiliencia de sus activos y datos.</p>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <p>«En BDHK Investment Bank, entendemos que la confianza es la piedra angular de las finanzas digitales. Nuestra plataforma se basa en una infraestructura diseñada para la máxima protección, empleando las medidas de ciberseguridad más avanzadas disponibles. Esto incluye cifrado de grado militar, autenticación multifactor robusta y monitoreo continuo de amenazas basado en IA. Su tranquilidad es nuestro compromiso inquebrantable».</p>
+                    </div>
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <img src="images/APPDBHKBANK.png" alt="Ciberseguridad" class="img-custom">
+                    </div>
+                </div>
+                
+                <h3 class="mb-4 fade-in">Nuestros compromisos en tecnología y seguridad:</h3>
+                <div class="row">
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Cifrado de datos avanzado</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Empleo de protocolos criptográficos líderes en la industria (AES-256) para todos los datos.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Autenticación multifactor robusta (MFA)</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Implementación de métodos estrictos de verificación de identidad para cada inicio de sesión.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Inteligencia de amenazas impulsada por IA</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Sistemas de monitoreo proactivo en tiempo real que detectan y neutralizan amenazas.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Cumplimiento normativo global</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Cumplimiento de las más estrictas regulaciones financieras internacionales.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- English Content -->
+            <div class="content-en">
+                <h2 class="section-title fade-in">Your Digital Fortress: Uncompromising Security and Cutting-Edge Technology</h2>
+                <p class="section-subtitle fade-in">BDHK Investment Bank is built with state-of-the-art technology and multi-layered security protocols to ensure absolute integrity, confidentiality, and resilience of your assets and data.</p>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <p>"At BDHK Investment Bank, we understand that trust is the cornerstone of digital finance. Our platform is founded on infrastructure designed for maximum protection, employing the most advanced cybersecurity measures available. This includes military-grade encryption, robust multi-factor authentication, and continuous AI-driven threat monitoring. Your peace of mind is our unwavering commitment."</p>
+                    </div>
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <img src="images/APPDBHKBANK.png" alt="Cybersecurity" class="img-custom">
+                    </div>
+                </div>
+                
+                <h3 class="mb-4 fade-in">Our Technology and Security Commitments:</h3>
+                <div class="row">
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Advanced Data Encryption</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Employment of industry-leading cryptographic protocols (AES-256) for all data.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Robust Multi-Factor Authentication (MFA)</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Implementation of strict identity verification methods for every login.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">AI-Driven Threat Intelligence</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Real-time proactive monitoring systems that detect and neutralize threats.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Global Regulatory Compliance</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Adherence to the strictest international financial regulations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Russian Content -->
+            <div class="content-ru">
+                <h2 class="section-title fade-in">Ваша цифровая крепость: некомпромиссная безопасность и передовые технологии</h2>
+                <p class="section-subtitle fade-in">Инвестиционный банк BDHK построен с использованием передовых технологий и многоуровневых протоколов безопасности для обеспечения абсолютной целостности, конфиденциальности и устойчивости ваших активов и данных.</p>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <p>«В Инвестиционном банке BDHK мы понимаем, что доверие является краеугольным камнем цифровых финансов. Наша платформа основана на инфраструктуре, разработанной для максимальной защиты, с использованием самых передовых мер кибербезопасности. Это включает шифрование военного уровня, надежную многофакторную аутентификацию и непрерывный мониторинг угроз на основе ИИ. Ваше спокойствие — наше непоколебимое обязательство».</p>
+                    </div>
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <img src="images/APPDBHKBANK.png" alt="Кибербезопасность" class="img-custom">
+                    </div>
+                </div>
+                
+                <h3 class="mb-4 fade-in">Наши обязательства в области технологий и безопасности:</h3>
+                <div class="row">
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Расширенное шифрование данных</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Применение ведущих в отрасли криптографических протоколов (AES-256) для всех данных.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Надежная многофакторная аутентификация (MFA)</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Внедрение строгих методов проверки личности для каждого входа в систему.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Разведка угроз на основе ИИ</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Системы проактивного мониторинга в реальном времени, которые обнаруживают и нейтрализуют угрозы.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4 fade-in">
+                        <div class="card card-custom h-100">
+                            <div class="card-header-custom">
+                                <h4 class="mb-0">Глобальное нормативное соответствие</h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Соблюдение самых строгих международных финансовых регуляций.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <!-- Spanish Content -->
+            <div class="content-es">
+                <h2 class="section-title fade-in">Conéctese con BDHK: su viaje financiero global le espera</h2>
+                <p class="section-subtitle fade-in">¿Listo para aprovechar al máximo el potencial de sus proyectos financieros con BDHK Investment Bank? Nuestro equipo especializado en Hong Kong está preparado para brindarle la orientación estratégica y las soluciones innovadoras que necesita.</p>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <p>"Le invitamos a iniciar una conversación confidencial con nuestros expertos para explorar cómo BDHK Investment Bank puede impulsar sus ambiciones financieras y de inversión únicas. Complete el formulario a continuación o contáctenos directamente."</p>
+                        
+                        <div class="contact-info mt-4">
+                            <h4 class="mb-3">Contáctanos:</h4>
+                            <p><i class="fas fa-envelope me-2"></i> Correo electrónico: info@bdhkinvestment.com</p>
+                            <p><i class="fas fa-phone me-2"></i> Teléfono (sede en Hong Kong): +852 1234 5678</p>
+                            <p><i class="fas fa-map-marker-alt me-2"></i> Banco de Inversión BDHK<br>Central Tower, 1 Harbour Road, Wan Chai, Hong Kong</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <div class="jersey-container">
+                            <img src="images/DBHK%26GAB.png" alt="Camiseta BDHK" class="jersey-image">
+                            <div class="jersey-caption">Fuerza, Juventud y Esfuerzo</div>
+                        </div>
+                        
+                        <form class="contact-form mt-5">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nombre:</label>
+                                <input type="text" class="form-control" id="name" placeholder="Ingrese su nombre">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Correo electrónico:</label>
+                                <input type="email" class="form-control" id="email" placeholder="su@email.com">
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="form-label">Mensaje:</label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="Cuéntenos sobre sus necesidades..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary-custom w-100">Solicite su consulta estratégica</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4 fade-in">
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- English Content -->
+            <div class="content-en">
+                <h2 class="section-title fade-in">Connect with BDHK: Your Global Financial Journey Awaits</h2>
+                <p class="section-subtitle fade-in">Ready to unlock the full potential of your financial projects with BDHK Investment Bank? Our specialized team in Hong Kong is ready to provide you with the strategic guidance and innovative solutions you need.</p>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <p>"We invite you to start a confidential conversation with our experts to explore how BDHK Investment Bank can drive your unique financial and investment ambitions. Complete the form below or contact us directly."</p>
+                        
+                        <div class="contact-info mt-4">
+                            <h4 class="mb-3">Contact Us:</h4>
+                            <p><i class="fas fa-envelope me-2"></i> Email: info@bdhkinvestment.com</p>
+                            <p><i class="fas fa-phone me-2"></i> Phone (Hong Kong HQ): +852 1234 5678</p>
+                            <p><i class="fas fa-map-marker-alt me-2"></i> BDHK Investment Bank<br>Central Tower, 1 Harbour Road, Wan Chai, Hong Kong</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <div class="jersey-container">
+                            <img src="images/DBHK%26GAB.png" alt="BDHK Jersey" class="jersey-image">
+                            <div class="jersey-caption">Strength, Youth and Effort</div>
+                        </div>
+                        
+                        <form class="contact-form mt-5">
+                            <div class="mb-3">
+                                <label for="name-en" class="form-label">Name:</label>
+                                <input type="text" class="form-control" id="name-en" placeholder="Enter your name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email-en" class="form-label">Email:</label>
+                                <input type="email" class="form-control" id="email-en" placeholder="your@email.com">
+                            </div>
+                            <div class="mb-4">
+                                <label for="message-en" class="form-label">Message:</label>
+                                <textarea class="form-control" id="message-en" rows="4" placeholder="Tell us about your needs..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary-custom w-100">Request Your Strategic Consultation</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4 fade-in">
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Russian Content -->
+            <div class="content-ru">
+                <h2 class="section-title fade-in">Свяжитесь с BDHK: Ваше глобальное финансовое путешествие ждет</h2>
+                <p class="section-subtitle fade-in">Готовы раскрыть полный потенциал ваших финансовых проектов с Инвестиционным банком BDHK? Наша специализированная команда в Гонконге готова предоставить вам стратегическое руководство и инновационные решения, которые вам нужны.</p>
+                
+                <div class="row mb-5">
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <p>«Мы приглашаем вас начать конфиденциальную беседу с нашими экспертами, чтобы изучить, как Инвестиционный банк BDHK может способствовать вашим уникальным финансовым и инвестиционным амбициям. Заполните форму ниже или свяжитесь с нами напрямую».</p>
+                        
+                        <div class="contact-info mt-4">
+                            <h4 class="mb-3">Свяжитесь с нами:</h4>
+                            <p><i class="fas fa-envelope me-2"></i> Электронная почта: info@bdhkinvestment.com</p>
+                            <p><i class="fas fa-phone me-2"></i> Телефон (штаб-квартира в Гонконге): +852 1234 5678</p>
+                            <p><i class="fas fa-map-marker-alt me-2"></i> Инвестиционный банк BDHK<br>Central Tower, 1 Harbour Road, Wan Chai, Гонконг</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4 fade-in">
+                        <div class="jersey-container">
+                            <img src="images/DBHK%26GAB.png" alt="Футболка BDHK" class="jersey-image">
+                            <div class="jersey-caption">Сила, Молодость и Усилие</div>
+                        </div>
+                        
+                        <form class="contact-form mt-5">
+                            <div class="mb-3">
+                                <label for="name-ru" class="form-label">Имя:</label>
+                                <input type="text" class="form-control" id="name-ru" placeholder="Введите ваше имя">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email-ru" class="form-label">Электронная почта:</label>
+                                <input type="email" class="form-control" id="email-ru" placeholder="your@email.com">
+                            </div>
+                            <div class="mb-4">
+                                <label for="message-ru" class="form-label">Сообщение:</label>
+                                <textarea class="form-control" id="message-ru" rows="4" placeholder="Расскажите нам о ваших потребностях..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary-custom w-100">Запросите вашу стратегическую консультацию</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4 fade-in">
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>BDHK Investment Bank</h5>
+                    <p>Empoderando el capital global, conectado digitalmente.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#about" class="text-white-50">Acerca de nosotros</a></li>
+                        <li><a href="#resources" class="text-white-50">Recursos</a></li>
+                        <li><a href="#video" class="text-white-50">Video</a></li>
+                        <li><a href="#contact" class="text-white-50">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Síguenos</h5>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-white-50">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 BDHK Investment Bank. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const langButtons = document.querySelectorAll('.language-btn');
+            const body = document.body;
+            const video = document.getElementById('presentationVideo');
+            
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    
+                    // Pause video when changing language
+                    if (video) {
+                        video.pause();
+                    }
+                    
+                    // Remove all language classes
+                    body.classList.remove('lang-es', 'lang-en', 'lang-ru');
+                    
+                    // Add selected language class
+                    body.classList.add('lang-' + lang);
+                    
+                    // Update active button
+                    langButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update HTML lang attribute
+                    document.documentElement.lang = lang;
+                    
+                    // Restart video after a short delay to ensure smooth transition
+                    setTimeout(() => {
+                        if (video) {
+                            video.play().catch(e => console.log("Video play failed:", e));
+                        }
+                    }, 300);
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Fade in animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Form submission handling
+            document.querySelectorAll('.contact-form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get current language
+                    const currentLang = body.classList.contains('lang-es') ? 'es' : 
+                                       body.classList.contains('lang-en') ? 'en' : 'ru';
+                    
+                    // Show success message based on language
+                    let successMessage = '';
+                    if (currentLang === 'es') {
+                        successMessage = '¡Gracias por su consulta! Nos pondremos en contacto con usted pronto.';
+                    } else if (currentLang === 'en') {
+                        successMessage = 'Thank you for your inquiry! We will contact you soon.';
+                    } else {
+                        successMessage = 'Спасибо за ваш запрос! Мы свяжемся с вами в ближайшее время.';
+                    }
+                    
+                    // Create and show success alert
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-success alert-dismissible fade show mt-3';
+                    alertDiv.innerHTML = `
+                        ${successMessage}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    `;
+                    
+                    form.appendChild(alertDiv);
+                    
+                    // Reset form
+                    form.reset();
+                    
+                    // Remove alert after 5 seconds
+                    setTimeout(() => {
+                        alertDiv.remove();
+                    }, 5000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
